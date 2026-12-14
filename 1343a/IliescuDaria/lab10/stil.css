@@ -1,0 +1,53 @@
+/* Exercitiul 3: stilul comun pentru L10_Melodii.html si L10_Filme.html */
+
+/* fundalul si fontul paginii */
+body {
+    background-color: lightgoldenrodyellow;
+    font-family: Arial, sans-serif;
+    margin: 20px 40px;
+}
+
+/* titlul */
+h1 {
+    color: #800020;
+}
+
+/* tabelul: chenare contopite si spatiu in celule */
+table {
+    border-collapse: collapse;
+}
+
+th, td {
+    border: 1px solid #ccb;
+    padding: 6px 12px;
+}
+
+/* antetul colorat */
+th {
+    background-color: #800020;
+    color: white;
+    text-align: left;
+}
+
+/* randuri alternante ("zebra") */
+tr:nth-child(even) {
+    background-color: #efe3cf;
+}
+
+/* butoanele, cu alta culoare la :hover */
+button {
+    background-color: #f8dfb5;
+    border: 1px solid #c9a46a;
+    border-radius: 3px;
+    padding: 3px 10px;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #e9b96e;
+}
+
+/* Exercitiul 5: mesajul de eroare de sub formular */
+.eroare {
+    color: red;
+}

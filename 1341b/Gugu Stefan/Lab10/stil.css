@@ -1,0 +1,91 @@
+body {
+    background-color: #fffeb6;
+    color: #0c0c0c;
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    margin: 24px;
+    line-height: 1.5;
+}
+
+h1 {
+    color: #2b0be2;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+}
+
+a {
+    color: #85263f;
+    text-decoration: none;
+}
+
+a:hover {
+    color: #d32828;
+    text-decoration: underline;
+}
+
+table {
+    border-collapse: collapse;
+    margin-top: 16px;
+    background-color: #9be3e6;
+
+}
+
+th,
+td {
+    border: 1px solid #d32828;
+    padding: 8px 14px;
+    text-align: left;
+}
+
+th {
+    background-color: #9be3e6;
+    color: #ffffff;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+}
+
+tr:nth-child(even) {
+    background-color: #85415d;
+}
+
+tr:hover td {
+    background-color: #8b0c52;
+}
+
+input,
+button {
+    border: 1px solid #7ee275;
+    border-radius: 4px;
+    padding: 6px 10px;
+    font-size: 14px;
+}
+
+input {
+    background-color: #451c86;
+    color: #ebe3e6;
+}
+
+input::placeholder {
+    color: #8c7b82;
+}
+
+input:focus {
+    outline: none;
+    border-color: #b84b68;
+}
+
+.eroare {
+    color: #f08a9e;
+}
+
+button {
+    background-color: #782841;
+    color: #f7eef1;
+    border-color: #913451;
+    cursor: pointer;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+button:hover {
+    background-color: #943351;
+    border-color: #b54366;
+}

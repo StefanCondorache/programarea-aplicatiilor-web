@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+<title>Laborator 10 – Melodii (model)</title>
+<link rel="stylesheet" href="stil.css">
+</head>
+<body>
+<h1>Melodii</h1>
+<p><a href="index.html">Înapoi la laboratorul 10</a></p>
+
+<!-- formularul de adăugare -->
+<form onsubmit="return adaugaMelodie()">
+  <input id="autor" placeholder="Autor">
+  <input id="titlu" placeholder="Titlu">
+  <button type="submit">Adaugă</button>
+</form>
+<p>
+  <button type="button" onclick="incarcaDeLaServer()">Reîncarcă de pe server</button>
+  <span id="stare"></span>
+</p>
+
+<table id="tabel"></table>
+
+<script>
+// Datele: un tablou de tablouri, la fel ca în CDs.txt – fiecare melodie este [autor, titlu]
+let melodii = [];
+const CHEIE = "melodii";            // cheia din Local Storage
+
+// 1. Citirea fișierului de pe server (cu Live Server sau pe GitHub Pages)
+async function incarcaDeLaServer() {
+    try {
+        let raspuns = await fetch("CDs.txt");
+        if (!raspuns.ok) {
+            throw new Error("răspuns " + raspuns.status);
+        }
+        melodii = JSON.parse(await raspuns.text());
+        salveaza();
+        afiseaza();
+        document.getElementById("stare").innerHTML = "Încărcat de pe server.";
+    } catch (e) {
+        document.getElementById("stare").innerHTML = "Fișierul nu a putut fi încărcat (" + e.message + ").";
+    }
+}
+
+// 2. Păstrarea în browser: Local Storage reține doar text, deci tabloul se salvează ca JSON
+function salveaza() {
+    localStorage.setItem(CHEIE, JSON.stringify(melodii));
+}
+
+// 3. Afișarea: tabelul se reface complet, din tablou, după fiecare schimbare
+function afiseaza() {
+    let html = "<tr><th>Nr.</th><th>Autor</th><th>Titlu</th><th></th></tr>";
+    for (let i = 0; i < melodii.length; i++) {
+        html += "<tr><td>" + (i + 1) + "</td><td>" + melodii[i][0] + "</td><td>" + melodii[i][1] + "</td>" +
+                "<td><button type='button' onclick='stergeMelodie(" + i + ")'>Șterge</button></td></tr>";
+    }
+    document.getElementById("tabel").innerHTML = html;
+}
+
+// 4. Adăugarea, din formular
+function adaugaMelodie() {
+    let autor = document.getElementById("autor").value;
+    let titlu = document.getElementById("titlu").value;
+    melodii.push([autor, titlu]);
+    salveaza();
+    afiseaza();
+    return false;                    // formularul nu reîncarcă pagina
+}
+
+// 5. Ștergerea, după poziția din tablou
+function stergeMelodie(i) {
+    melodii.splice(i, 1);
+    salveaza();
+    afiseaza();
+}
+
+// La deschiderea paginii: datele din Local Storage, dacă există; altfel, de pe server
+if (localStorage.getItem(CHEIE)) {
+    melodii = JSON.parse(localStorage.getItem(CHEIE));
+    afiseaza();
+    document.getElementById("stare").innerHTML = "Date din Local Storage.";
+} else {
+    incarcaDeLaServer();
+}
+</script>
+</body>
+</html>

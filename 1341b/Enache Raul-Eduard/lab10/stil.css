@@ -1,0 +1,36 @@
+﻿body {
+    background-color: palegoldenrod;
+    font-family: Arial, sans-serif;
+}
+h1 {
+    color:navy;
+}
+table {
+    border-collapse: collapse;
+}
+th, td {
+    border: 1px solid;
+    padding: 8px 12px;
+    text-align: left;
+    border-color: darkgoldenrod;
+}
+th {
+    background-color: navy;
+    color: white;
+}
+tr:nth-child(even) {
+    background-color: #aab0ee;
+}
+button {
+    background-color: #e6dd80;
+    border: 1px solid #e1d76a;
+    padding: 4px 10px;
+    cursor: pointer;
+}
+button:hover {
+    background-color: #ddd155;
+}
+
+#eroare {
+    color: red;
+}

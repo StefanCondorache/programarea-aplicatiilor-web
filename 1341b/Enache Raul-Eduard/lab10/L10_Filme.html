@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <title>Laborator 10 – Filme</title>
+    <link rel="stylesheet" href="stil.css">
+</head>
+<style>
+    table {
+        border-collapse: collapse;
+    }
+
+    th, td {
+        border: 1px solid gray;
+        padding: 4px 10px;
+    }
+</style>
+<body>
+    <h1>Filme</h1>
+    <p><a href="index.html">Înapoi la laboratorul 10</a></p>
+
+    <!-- Exercițiul 5: formularul de adăugare -->
+    <form onsubmit="return adaugaFilm()">
+        <input id="titlu" placeholder="Titlu">
+        <input id="an" placeholder="An apariție">
+        <input id="platforma" placeholder="Disponibil pe">
+        <button type="submit" id="buton">Adaugă</button>
+        <button type="button" id="anuleaza" style="display: none" onclick="golesteFormular()">Anulează</button>
+    </form>
+    <p id="eroare"></p>
+    <button type="button" onclick="incarcaDeLaServer()">Reîncarcă de pe server</button>
+    <span id="stare"></span>
+    </p>
+
+    <table id="tabel"></table>
+
+    <script>
+        // Datele din MVs.txt: fiecare film este [titlu, an, platforma]
+        let filme = [];
+        let pozitie = -1;
+        const CHEIE = "filme";
+        // Exercițiul 2: încărcarea fișierului MVs.txt și afișarea tabelului
+        async function incarcaDeLaServer() {
+            try {
+                let raspuns = await fetch("MVs.txt");
+                if (!raspuns.ok) {
+                    throw new Error("răspuns " + raspuns.status);
+                }
+                filme = JSON.parse(await raspuns.text());
+                afiseaza();
+                document.getElementById("stare").innerHTML = "Încărcat de pe server.";
+            } catch (e) {
+                document.getElementById("stare").innerHTML = "Fișierul nu a putut fi încărcat (" + e.message + ").";
+            }
+        }
+        function afiseaza() {
+            let tabel = document.getElementById("tabel");
+            tabel.innerHTML = "<tr><th>Nr.</th><th>Titlu</th><th>An apariție</th><th>Disponibil pe</th><th colspan='2'>Operații</th></tr>";
+            for (let i = 0; i < filme.length; i++) {
+                let rand = tabel.insertRow();
+                rand.insertCell().textContent = i + 1;
+                rand.insertCell().textContent = filme[i][0];
+                rand.insertCell().textContent = filme[i][1];
+                rand.insertCell().textContent = filme[i][2];
+                rand.insertCell().innerHTML = "<button type='button' onclick='modificaFilm(" + i + ")'>Modifică</button>";
+                rand.insertCell().innerHTML = "<button type='button' onclick='stergeFilm(" + i + ")'>Șterge</button>";
+            }
+        }
+        function salveaza() {
+            localStorage.setItem(CHEIE, JSON.stringify(filme));
+        }
+        function golesteFormular() {
+            pozitie = -1;
+            document.getElementById("titlu").value = "";
+            document.getElementById("an").value = "";
+            document.getElementById("platforma").value = "";
+            document.getElementById("buton").innerHTML = "Adaugă";
+            document.getElementById("anuleaza").style.display = "none";
+            document.getElementById("eroare").innerHTML = "";
+        }
+        function stergeFilm(i) {
+            filme.splice(i, 1);
+            if (pozitie == i) {
+                golesteFormular();
+            } else if (pozitie > i) {
+                pozitie = pozitie - 1;
+            }
+            salveaza();
+            afiseaza();
+        }
+        function modificaFilm(i) {
+            pozitie = i;
+            document.getElementById("titlu").value = filme[i][0];
+            document.getElementById("an").value = filme[i][1];
+            document.getElementById("platforma").value = filme[i][2];
+            document.getElementById("buton").innerHTML = "Salvează modificarea";
+            document.getElementById("anuleaza").style.display = "inline";
+            document.getElementById("eroare").innerHTML = "";
+        }
+        function adaugaFilm() {
+            let titlu = document.getElementById("titlu").value.trim();
+            let an = Number(document.getElementById("an").value);
+            let platforma = document.getElementById("platforma").value.trim();
+            let anCurent = new Date().getFullYear();
+
+            if (titlu == "" || platforma == "") {
+                document.getElementById("eroare").innerHTML = "Titlul și platforma nu pot fi goale.";
+                return false;
+            }
+            if (!Number.isInteger(an) || an < 1888 || an > anCurent) {
+                document.getElementById("eroare").innerHTML = "Anul trebuie să fie un număr întreg între 1888 și " + anCurent + ".";
+                return false;
+            }
+
+            let film = [titlu, String(an), platforma];
+            if (pozitie == -1) {
+                filme.push(film);
+            } else {
+                filme.splice(pozitie, 1, film);
+            }
+            salveaza();
+            afiseaza();
+            golesteFormular();
+            return false;
+        }
+        if (localStorage.getItem(CHEIE)) {
+            filme = JSON.parse(localStorage.getItem(CHEIE));
+            afiseaza();
+            document.getElementById("stare").innerHTML = "Date din Local Storage.";
+        } else {
+            incarcaDeLaServer();
+        }
+    </script>
+</body>
+</html>

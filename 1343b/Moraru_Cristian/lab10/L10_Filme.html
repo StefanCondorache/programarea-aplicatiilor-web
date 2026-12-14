@@ -1,0 +1,156 @@
+
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+<title>Laborator 10 – Filme</title>
+<link rel="stylesheet" href="stil.css">
+</head>
+<body>
+
+<h1>Filme</h1>
+<p><a href="index.html">Înapoi la laboratorul 10</a></p>
+
+<form onsubmit="return adaugaFilm()">
+    <input type="text" id="titlu" placeholder="Titlu">
+    <input type="text" id="an" placeholder="An apariție">
+    <input type="text" id="platforma" placeholder="Disponibil pe">
+    <button type="submit" id="btnForm">Adaugă</button>
+    <button type="button" id="btnAnuleaza" onclick="anuleazaModificarea()" style="display:none">Anulează</button>
+</form>
+
+<p id="eroare"></p>
+
+<p>
+    <button type="button" onclick="incarcaDeLaServer()">Reîncarcă de pe server</button>
+    <span id="stare"></span>
+</p>
+
+<table id="tabel"></table>
+
+<script>
+let filme = [];
+const CHEIE = "filme";
+let pozitie = -1;
+
+async function incarcaDeLaServer() {
+    try {
+        let raspuns = await fetch("MVs.txt");
+        if (!raspuns.ok) {
+            throw new Error("raspuns " + raspuns.status);
+        }
+
+        filme = JSON.parse(await raspuns.text());
+        salveaza();
+        afiseaza();
+        document.getElementById("stare").innerHTML = "Incarcat de pe server.";
+    } catch (e) {
+        document.getElementById("stare").innerHTML = "Fisierul nu a putut fi incarcat (" + e.message + ").";
+    }
+}
+
+function salveaza() {
+    var myJSON = JSON.stringify(filme);
+    localStorage.setItem(CHEIE, myJSON);
+}
+
+function afiseaza() {
+    document.getElementById("tabel").innerHTML =
+        "<tr><th>Nr.</th><th>Titlu</th><th>An aparitie</th><th>Disponibil pe</th><th>Operatii</th></tr>";
+
+    for (i = 0; i < filme.length; i++) {
+        document.getElementById("tabel").innerHTML +=
+            "<tr><td>" + (i + 1) + "</td><td>" +
+            filme[i][0] + "</td><td>" +
+            filme[i][1] + "</td><td>" +
+            filme[i][2] + "</td>" +
+            "<td><button type='button' onclick='modificaFilm(" + i + ")'>Modifica</button> " +
+            "<button type='button' onclick='stergeFilm(" + i + ")'>Sterge</button></td></tr>";
+    }
+}
+
+function stergeFilm(nr) {
+    filme.splice(nr, 1);
+    salveaza();
+    afiseaza();
+
+    if (pozitie == nr) {
+        anuleazaModificarea();
+    } else if (pozitie > nr) {
+        pozitie--;
+    }
+}
+
+function adaugaFilm() {
+    let titlu = document.getElementById("titlu").value;
+    let an = document.getElementById("an").value;
+    let platforma = document.getElementById("platforma").value;
+    let mesaj = document.getElementById("eroare");
+
+    titlu = titlu.trim();
+    platforma = platforma.trim();
+
+    if (titlu == "" || platforma == "") {
+        mesaj.innerHTML = "Titlul si platforma nu pot fi goale.";
+        return false;
+    }
+
+    let anNumar = Number(an);
+    let anCurent = new Date().getFullYear();
+
+    if (an.trim() == "" || !/^\d+$/.test(an) ||
+        anNumar < 1888 || anNumar > anCurent) {
+        mesaj.innerHTML = "Anul trebuie sa fie un numar intreg intre 1888 si " + anCurent + ".";
+        return false;
+    }
+
+    let film = [titlu, an, platforma];
+
+    if (pozitie == -1) {
+        filme.push(film);
+    } else {
+        filme.splice(pozitie, 1, film);
+    }
+
+    salveaza();
+    afiseaza();
+    anuleazaModificarea();
+
+    return false;
+}
+
+function modificaFilm(nr) {
+    pozitie = nr;
+
+    document.getElementById("titlu").value = filme[nr][0];
+    document.getElementById("an").value = filme[nr][1];
+    document.getElementById("platforma").value = filme[nr][2];
+
+    document.getElementById("btnForm").innerHTML = "Salveaza modificarea";
+    document.getElementById("btnAnuleaza").style.display = "inline";
+    document.getElementById("eroare").innerHTML = "";
+}
+
+function anuleazaModificarea() {
+    pozitie = -1;
+
+    document.getElementById("titlu").value = "";
+    document.getElementById("an").value = "";
+    document.getElementById("platforma").value = "";
+
+    document.getElementById("btnForm").innerHTML = "Adauga";
+    document.getElementById("btnAnuleaza").style.display = "none";
+    document.getElementById("eroare").innerHTML = "";
+}
+
+if (localStorage.getItem(CHEIE)) {
+    filme = JSON.parse(localStorage.getItem(CHEIE));
+    afiseaza();
+    document.getElementById("stare").innerHTML = "Date din Local Storage.";
+} else {
+    incarcaDeLaServer();
+}
+</script>
+
+</body>
+</html>

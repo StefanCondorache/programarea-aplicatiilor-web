@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+<title>Laborator 10 – Filme</title>
+<link rel="stylesheet" href="stil.css">
+</head>
+<body>
+<h1>Filme</h1>
+<p><a href="index.html">Înapoi la laboratorul 10</a></p>
+
+<form id="formular">
+  <input id="titlu" aria-label="Titlu" placeholder="Titlu">
+  <input id="an" aria-label="An apariție" placeholder="An apariție" inputmode="numeric">
+  <input id="platforma" aria-label="Disponibil pe" placeholder="Disponibil pe">
+  <button id="adauga" type="submit">Adaugă</button>
+  <button id="anuleaza" type="button" hidden>Anulează</button>
+</form>
+<p id="eroare" role="alert"></p>
+<p>
+  <button id="reincarca" type="button">Reîncarcă de pe server</button>
+  <span id="stare" role="status"></span>
+</p>
+
+<table id="tabel">
+  <thead>
+    <tr><th>Nr.</th><th>Titlu</th><th>An apariție</th><th>Disponibil pe</th><th>Operații</th></tr>
+  </thead>
+  <tbody></tbody>
+</table>
+
+<script>
+// Fiecare film este un tablou [titlu, an, platformă]
+let filme = [];
+let pozitieEditata = -1; // -1 pentru adaugare, altfel indexul filmului editat
+const CHEIE = "filme";
+const formular = document.getElementById("formular");
+const corpTabel = document.querySelector("#tabel tbody");
+const stare = document.getElementById("stare");
+const eroare = document.getElementById("eroare");
+const reincarca = document.getElementById("reincarca");
+const trimite = document.getElementById("adauga");
+const anuleaza = document.getElementById("anuleaza");
+
+function modificaFilm(index) {
+    pozitieEditata = index;
+    const [titlu, an, platforma] = filme[index];
+    document.getElementById("titlu").value = titlu;
+    document.getElementById("an").value = an;
+    document.getElementById("platforma").value = platforma;
+    trimite.textContent = "Salvează modificarea";
+    anuleaza.hidden = false;
+    eroare.textContent = "";
+    document.getElementById("titlu").focus();
+}
+
+function reseteazaFormular() {
+    pozitieEditata = -1;
+    formular.reset();
+    trimite.textContent = "Adaugă";
+    anuleaza.hidden = true;
+    eroare.textContent = "";
+}
+
+anuleaza.onclick = reseteazaFormular;
+
+function salveaza() {
+    localStorage.setItem(CHEIE, JSON.stringify(filme));
+}
+
+function afiseaza() {
+    corpTabel.replaceChildren();
+    filme.forEach((film, index) => {
+        const rand = corpTabel.insertRow();
+        for (const valoare of [index + 1, ...film]) {
+            rand.insertCell().textContent = valoare;
+        }
+
+        const modifica = document.createElement("button");
+        modifica.type = "button";
+        modifica.textContent = "Modifică";
+        modifica.onclick = () => modificaFilm(index);
+
+        const sterge = document.createElement("button");
+        sterge.type = "button";
+        sterge.textContent = "Șterge";
+        sterge.onclick = () => stergeFilm(index);
+        rand.insertCell().append(modifica, " ", sterge);
+    });
+}
+
+function stergeFilm(index) {
+    filme.splice(index, 1);
+    if (index === pozitieEditata) {
+        reseteazaFormular();
+    } else if (index < pozitieEditata) {
+        pozitieEditata--;
+    }
+    salveaza();
+    afiseaza();
+    stare.textContent = "Film șters.";
+}
+
+async function incarcaDeLaServer() {
+    reincarca.disabled = true;
+    trimite.disabled = true;
+    corpTabel.inert = true;
+    stare.textContent = "Se încarcă…";
+    try {
+        const raspuns = await fetch("MVs.txt");
+        if (!raspuns.ok) {
+            throw new Error("răspuns " + raspuns.status);
+        }
+        const date = await raspuns.json();
+        if (!Array.isArray(date) || !date.every(film => Array.isArray(film) && film.length === 3)) {
+            throw new Error("format de film invalid");
+        }
+        filme = date;
+        if (pozitieEditata !== -1) reseteazaFormular();
+        salveaza();
+        afiseaza();
+        stare.textContent = "Încărcat de pe server.";
+    } catch (e) {
+        stare.textContent = "Încărcarea a eșuat (" + e.message + ").";
+    } finally {
+        reincarca.disabled = false;
+        trimite.disabled = false;
+        corpTabel.inert = false;
+    }
+}
+
+formular.addEventListener("submit", function (eveniment) {
+    eveniment.preventDefault();
+    const titlu = document.getElementById("titlu").value.trim();
+    const an = document.getElementById("an").value.trim();
+    const platforma = document.getElementById("platforma").value.trim();
+    const anCurent = new Date().getFullYear();
+
+    if (!titlu || !platforma) {
+        eroare.textContent = "Completează titlul și platforma.";
+        return;
+    }
+    if (!/^\d+$/.test(an) || Number(an) < 1888 || Number(an) > anCurent) {
+        eroare.textContent = "Anul trebuie să fie un număr întreg între 1888 și " + anCurent + ".";
+        return;
+    }
+
+    const film = [titlu, an, platforma];
+    if (pozitieEditata === -1) {
+        filme.push(film);
+        stare.textContent = "Film adăugat.";
+    } else {
+        filme.splice(pozitieEditata, 1, film);
+        stare.textContent = "Modificare salvată.";
+    }
+    salveaza();
+    afiseaza();
+    reseteazaFormular();
+});
+
+reincarca.onclick = incarcaDeLaServer;
+
+function porneste() {
+    const salvate = localStorage.getItem(CHEIE);
+    if (salvate !== null) {
+        try {
+            filme = JSON.parse(salvate);
+            afiseaza();
+            stare.textContent = "Date din Local Storage.";
+            return;
+        } catch {
+            stare.textContent = "Datele din Local Storage sunt corupte.";
+        }
+    }
+    incarcaDeLaServer();
+}
+
+porneste();
+</script>
+</body>
+</html>

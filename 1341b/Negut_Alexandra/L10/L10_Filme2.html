@@ -1,0 +1,236 @@
+
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+<title>Laborator 10 – Filme 2</title>
+<link rel="stylesheet" href="stil.css">
+</head>
+
+<body>
+
+<h1>Filme – Bonus</h1>
+
+<p><a href="index.html">Înapoi la laboratorul 10</a></p>
+
+<!-- Formular adaugare / modificare -->
+<form onsubmit="return adaugaFilm()">
+    <input id="titlu" placeholder="Titlu">
+    <input id="an" placeholder="An aparitie">
+    <input id="platforma" placeholder="Disponibil pe">
+
+    <button type="submit" id="buton">Adauga</button>
+</form>
+
+<button type="button" id="anuleaza"
+        onclick="anuleazaModificarea()"
+        style="display:none;">
+    Anuleaza
+</button>
+
+<p id="eroare"></p>
+
+<!-- Cautare -->
+<p>
+    <input type="text" id="cautare"
+           placeholder="Cauta dupa titlu..."
+           oninput="afiseaza()">
+</p>
+
+<p id="numarFilme"></p>
+
+<!-- Sortare -->
+<p>
+    <button type="button" onclick="sorteaza()">
+        Sorteaza dupa an
+    </button>
+
+    <button type="button" onclick="incarcaDeLaServer()">
+        Reincarca de pe server
+    </button>
+
+    <span id="stare"></span>
+</p>
+
+<table id="tabel"></table>
+
+<script>
+
+let filme = [];
+let pozitie = -1;
+const CHEIE = "filme";
+
+// Incarcare de pe server
+async function incarcaDeLaServer() {
+    try {
+        let raspuns = await fetch("MVs.txt");
+
+        if (!raspuns.ok) {
+            throw new Error("raspuns " + raspuns.status);
+        }
+
+        filme = JSON.parse(await raspuns.text());
+
+        salveaza();
+        afiseaza();
+
+        document.getElementById("stare").innerHTML =
+            "Incarcat de pe server.";
+
+    } catch (e) {
+        document.getElementById("stare").innerHTML =
+            "Fisierul nu a putut fi incarcat (" + e.message + ").";
+    }
+}
+
+// Salvare Local Storage
+function salveaza() {
+    localStorage.setItem(CHEIE, JSON.stringify(filme));
+}
+
+// Afisarea tabelului si filtrarea filmelor
+function afiseaza() {
+
+    let text = document.getElementById("cautare").value.toLowerCase();
+
+    let html = "<tr><th>Nr.</th><th>Titlu</th><th>An aparitie</th><th>Disponibil pe</th><th>Operatii</th></tr>";
+
+    let afisate = 0;
+
+    for (let i = 0; i < filme.length; i++) {
+
+        if (filme[i][0].toLowerCase().includes(text)) {
+
+            afisate++;
+
+            html += "<tr><td>" + afisate + "</td><td>" +
+                filme[i][0] + "</td><td>" +
+                filme[i][1] + "</td><td>" +
+                filme[i][2] + "</td>" +
+
+                "<td><button type='button' onclick='modificaFilm(" + i + ")'>Modifica</button> " +
+
+                "<button type='button' onclick='stergeFilm(" + i + ")'>Sterge</button></td></tr>";
+        }
+    }
+
+    document.getElementById("tabel").innerHTML = html;
+
+    document.getElementById("numarFilme").innerHTML =
+        "Afisate: " + afisate + " din " + filme.length;
+}
+
+// Stergere film
+function stergeFilm(i) {
+
+    filme.splice(i, 1);
+
+    salveaza();
+    anuleazaModificarea();
+    afiseaza();
+}
+
+// Modificare film
+function modificaFilm(i) {
+
+    pozitie = i;
+
+    document.getElementById("titlu").value = filme[i][0];
+    document.getElementById("an").value = filme[i][1];
+    document.getElementById("platforma").value = filme[i][2];
+
+    document.getElementById("buton").innerHTML =
+        "Salveaza modificarea";
+
+    document.getElementById("anuleaza").style.display = "inline";
+}
+
+// Adaugare sau modificare
+function adaugaFilm() {
+
+    let titlu = document.getElementById("titlu").value.trim();
+    let an = document.getElementById("an").value.trim();
+    let platforma = document.getElementById("platforma").value.trim();
+
+    let numar = Number(an);
+    let anCurent = new Date().getFullYear();
+
+    if (titlu == "" || platforma == "") {
+
+        document.getElementById("eroare").innerHTML =
+            "Completeaza toate campurile.";
+
+        return false;
+    }
+
+    if (!Number.isInteger(numar) || numar < 1888 || numar > anCurent) {
+
+        document.getElementById("eroare").innerHTML =
+            "Anul nu este corect.";
+
+        return false;
+    }
+
+    let film = [titlu, an, platforma];
+
+    if (pozitie == -1) {
+        filme.push(film);
+    } else {
+        filme.splice(pozitie, 1, film);
+    }
+
+    salveaza();
+    anuleazaModificarea();
+    afiseaza();
+
+    return false;
+}
+
+// Anulare modificare
+function anuleazaModificarea() {
+
+    pozitie = -1;
+
+    document.getElementById("titlu").value = "";
+    document.getElementById("an").value = "";
+    document.getElementById("platforma").value = "";
+
+    document.getElementById("buton").innerHTML = "Adauga";
+
+    document.getElementById("anuleaza").style.display = "none";
+
+    document.getElementById("eroare").innerHTML = "";
+}
+
+// Sortare crescatoare dupa an
+function sorteaza() {
+
+    anuleazaModificarea();
+
+    filme.sort(function (a, b) {
+        return Number(a[1]) - Number(b[1]);
+    });
+
+    salveaza();
+    afiseaza();
+}
+
+// La deschiderea paginii
+if (localStorage.getItem(CHEIE)) {
+
+    filme = JSON.parse(localStorage.getItem(CHEIE));
+
+    afiseaza();
+
+    document.getElementById("stare").innerHTML =
+        "Date din Local Storage.";
+
+} else {
+
+    incarcaDeLaServer();
+}
+
+</script>
+
+</body>
+</html>

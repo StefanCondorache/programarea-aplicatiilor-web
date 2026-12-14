@@ -1,0 +1,54 @@
+body {
+  font-family: Arial, sans-serif;
+  background-color: #eaf4fc;      /* albastru foarte deschis */
+  color: #0d2b45;                 /* text bleumarin */
+  margin: 20px;
+}
+h1 {
+  color: #0b3d91;                 /* albastru închis */
+}
+a {
+  color: #1565c0;
+}
+a:hover {
+  color: #0b3d91;
+}
+table {
+  border-collapse: collapse;
+  margin-top: 10px;
+  background-color: #ffffff;
+}
+th, td {
+  border: 1px solid #90caf9;      /* albastru pal */
+  padding: 6px 12px;
+  text-align: left;
+}
+th {
+  background-color: #1565c0;      /* albastru intens */
+  color: #ffffff;
+}
+tr:nth-child(even) {
+  background-color: #e3f2fd;          /* rânduri alternante („zebra”) */
+}
+input {
+  border: 1px solid #90caf9;
+  border-radius: 4px;
+  padding: 4px 8px;
+}
+input:focus {
+  outline: 2px solid #42a5f5;
+}
+button {
+  background-color: #bbdefb;
+  border: 1px solid #1e88e5;
+  border-radius: 4px;
+  padding: 4px 10px;
+  color: #0d2b45;
+  cursor: pointer;
+}
+button:hover {
+  background-color: #64b5f6;
+}
+.eroare {
+  color: #c62828;                 /* roșu, ca eroarea să iasă în evidență */
+}

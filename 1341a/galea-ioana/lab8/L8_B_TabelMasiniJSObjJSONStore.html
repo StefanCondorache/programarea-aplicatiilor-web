@@ -113,16 +113,12 @@ function adaugaMasina() {
 
 
 <!--
-Exercitiul 4:
-1 masinaN contine un sir de caractere cu proprietatile obiectului mNoua 
-si variabilele: marca, model, culoare, anFab si randNou 
-2 JSON.stringify() nu pastreaza functiile (le omite). Fara linia mNoua.randNou = 
-mNoua.randNou().toString(); , metoda randNou s-ar pierde la salvare, 
+1 masinaN contine un sir de caractere cu propr. obiec mNoua si variabilele: marca, model, culoare, anFab si randNou 
+2 JSON.stringify() omite functiile. Fara linia mNoua.randNou = mNoua.randNou().toString(); , metoda randNou s-ar pierde la salvare, 
 iar la reincarcare mNoua.randNou ar fi undefined. Prin acea atribuire, functia este 
 apelata si inlocuita cu textul HTML returnat, care poate fi salvat in JSON.
-3 La reincarcare, dupa JSON.parse(masinaJSON), mNoua.randNou este o simpla proprietate 
-de tip string, nu o functie. Daca s-ar apela cu paranteze mNoua.randNou(), ar da 
-eroare (TypeError: mNoua.randNou is not a function).
-4 Dupa reincarcare apare o singura masina adaugata (ultima), la fel ca in L8_A, 
-deoarece fiecare adaugare noua suprascrie aceeasi cheie masinaN din localStorage.
--->
+
+3 dupa JSON.parse(masinaJSON), mNoua.randNou este o simpla proprietate de tip string. Daca s-ar apela cu paranteze mNoua.randNou(), ar da 
+eroare 
+4 Dupa reincarcare apare o singura masina adaugata (ultima), la fel ca in L8_A - suprascriere
+--> 

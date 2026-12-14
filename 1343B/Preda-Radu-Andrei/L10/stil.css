@@ -1,0 +1,45 @@
+body{
+font-family: Arial, Helvetica, sans-serif;
+background-color: rgb(255, 255, 255);
+color: rgb(20, 247, 255);
+margin: auto;
+
+}
+
+h1{
+    color:red;
+}
+
+table{
+width: 100%;
+margin-top: 10px;
+background-color: rgb(3, 3, 3);
+
+}
+
+th,td{
+border: 1px solid;
+padding: 8px 10px;
+text-align: left;
+}
+
+th{
+    background-color: darkseagreen;
+}
+tr:nth-child(even) {
+    background-color: rgb(255, 43, 43);
+}
+
+button{
+background-color: forestgreen;
+color:white;
+padding: 8px 10px;
+border-radius: 4px;
+cursor: pointer;
+font-size: 14px;
+
+}
+
+button:hover{
+    background-color: lime;
+}
