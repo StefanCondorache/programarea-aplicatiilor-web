@@ -1,0 +1,235 @@
+/* =========================================================
+   stil2.css – schema PORTOCALIE (varianta V2)
+   Culoarea 1: #E67E22   Culoarea 2: #FDF2E9
+   Culoarea 3: #F5CBA7   Culoarea 4: #873600
+   Imaginile au chenar de 10px în culoarea 2.
+   ========================================================= */
+
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  color: #2b1400;
+  background-color: #ffffff;
+}
+
+/* ---------- antet: culoarea 1 ---------- */
+#antet {
+  background-color: #E67E22;
+  color: #1f0f00;
+  padding: 20px 30px;
+}
+
+#antet h1 {
+  margin: 0 0 8px 0;
+  font-size: 30px;
+}
+
+#antet p {
+  margin: 0 0 14px 0;
+}
+
+#antet button {
+  background-color: #FDF2E9;
+  color: #873600;
+  border: 2px solid #873600;
+  border-radius: 6px;
+  padding: 8px 16px;
+  margin-right: 8px;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+#antet button:hover {
+  background-color: #F5CBA7;
+  color: #2b1400;
+}
+
+/* ---------- meniu: culoarea 2 ---------- */
+nav {
+  background-color: #FDF2E9;
+  padding: 12px 30px;
+}
+
+nav ul {
+  list-style-type: none;
+  margin: 0;
+  padding: 0;
+}
+
+nav li {
+  display: inline-block;
+  margin: 4px 8px 4px 0;
+}
+
+nav a {
+  display: block;
+  padding: 10px 22px;
+  background-color: #873600;
+  color: #ffffff;
+  text-decoration: none;
+  font-weight: bold;
+  border: 2px solid #873600;
+  border-radius: 6px;
+}
+
+nav a:hover {
+  background-color: #E67E22;
+  border-color: #E67E22;
+  color: #2b1400;
+}
+
+/* linkul paginii curente; scris după :hover, ca să rămână evidențiat și sub mouse */
+nav a.activ {
+  background-color: #F5CBA7;
+  border-color: #873600;
+  color: #2b1400;
+}
+
+/* ---------- secțiunea principală: culoarea 3 ---------- */
+#main {
+  background-color: #F5CBA7;
+  color: #2b1400;
+  padding: 20px 30px 30px 30px;
+  min-height: 320px;
+}
+
+#main h2 {
+  margin: 28px 0 10px 0;
+  font-size: 26px;
+  color: #873600;
+}
+
+#main h3 {
+  margin: 20px 0 8px 0;
+  font-size: 20px;
+  color: #873600;
+}
+
+#main h2:first-child {
+  margin-top: 0;
+}
+
+#main p {
+  margin: 0 0 12px 0;
+}
+
+#main a {
+  color: #873600;
+  font-weight: bold;
+}
+
+#main ul,
+#main ol {
+  padding-left: 28px;
+}
+
+#main li {
+  margin-bottom: 8px;
+}
+
+/* ---------- footer: culoarea 4 ---------- */
+footer {
+  background-color: #873600;
+  color: #ffffff;
+  padding: 18px 30px;
+  font-size: 14px;
+}
+
+/* ---------- imagini: chenar de 10px în culoarea 2 ---------- */
+img {
+  border: 10px solid #FDF2E9;
+  max-width: 100%;
+  height: auto;
+}
+
+/* imaginea animată: 20% din lățime, 5 pași de câte o secundă, dus-întors */
+img.animata {
+  display: block;
+  box-sizing: border-box;
+  width: 20%;
+  animation: oscileaza 10s steps(5, end) infinite;
+}
+
+@keyframes oscileaza {
+  0%   { margin-left: 0%; }
+  50%  { margin-left: 80%; }
+  100% { margin-left: 0%; }
+}
+
+/* ---------- tabele: 90% din lățime, aliniate la dreapta ---------- */
+table {
+  width: 90%;
+  margin-left: auto;
+  margin-right: 0;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  border: 1px solid #873600;
+  padding: 8px 12px;
+}
+
+th {
+  background-color: #873600;
+  color: #ffffff;
+}
+
+tr:nth-child(even) {
+  background-color: #FDF2E9;
+}
+
+tr:nth-child(odd) {
+  background-color: #ffffff;
+}
+
+/* ---------- pagina 1: ghidul de conectare SSH ---------- */
+.comanda {
+  margin: 14px 0;
+  background-color: #101010;
+  color: #f4f4f4;
+  border: 1px solid #353535;
+}
+
+.comanda-eticheta {
+  padding: 8px 16px;
+  border-bottom: 1px solid #353535;
+  color: #c8c8c8;
+  font-size: 13px;
+}
+
+.comanda pre {
+  margin: 0;
+  padding: 18px 16px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 15px;
+}
+
+.comanda button {
+  margin: 0 16px 14px 16px;
+  padding: 6px 14px;
+  background-color: #f4f4f4;
+  color: #101010;
+  border: 0;
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.comanda button:hover {
+  background-color: #F5CBA7;
+}
+
+.nota {
+  font-size: 14px;
+}
+
+.eroare {
+  color: #7a0000;
+  font-weight: bold;
+}
