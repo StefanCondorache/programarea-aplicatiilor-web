@@ -2,6 +2,7 @@
    stil2.css – schema PORTOCALIE (varianta V2)
    Culoarea 1: #E67E22   Culoarea 2: #FDF2E9
    Culoarea 3: #F5CBA7   Culoarea 4: #873600
+   Imaginile au chenar de 10px în culoarea 2.
    ========================================================= */
 
 body {
@@ -21,7 +22,7 @@ body {
   overflow: hidden; /* antetul cuprinde și emblema plutitoare */
 }
 
-/* emblema din antet: plutește în stânga, lățime 15% (între 72 și 120px) */
+/* emblema din antet: plutește în stânga, 110x110px (chenarul se adaugă în exterior) */
 #antet img {
   float: left;
   box-sizing: content-box;
@@ -200,6 +201,8 @@ img.animata {
 /* ---------- tabele: 90% din lățime, aliniate la dreapta ---------- */
 table {
   width: 90%;
+  margin-top: 12px;
+  margin-bottom: 12px;
   margin-left: auto;
   margin-right: 0;
   border-collapse: collapse;

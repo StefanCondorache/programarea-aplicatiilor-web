@@ -10,7 +10,8 @@
 //   2. Culoarea de fundal a secțiunii principale – toate paginile
 //   3. Fotografiile proprii alb-negru la mouseover – toate paginile
 //   4. Pagina 1: ghidul de conectare SSH (convertit din TypeScript)
-//   5. Pagina 2 / Pagina 3: de completat
+//   5. Pagina 2: paragrafe adăugate cu createElement (dublu clic pe tabel)
+//      Pagina 3: de completat
 //   6. initializeaza() – apelată la încărcarea fiecărei pagini
 // =====================================================================
 
@@ -203,9 +204,36 @@ async function copiazaComanda() {
 
 
 // ---------------------------------------------------------------------
-// 5. Pagina 2 și pagina 3 – de completat
+// 5. Pagina 2: paragrafe adăugate cu createElement
+//    Evenimentul ales: dublu clic pe tabel (ondblclick în pagina2.html)
 // ---------------------------------------------------------------------
-// function ...  (paragrafele adăugate cu createElement în pagina2.html)
+function adaugaParagrafe() {
+  // a doua oară nu se mai adaugă nimic: paragrafele există deja în pagină
+  if (document.getElementById("paragraf-inainte")) {
+    return;
+  }
+  let tabel = document.getElementById("tabel-ambarcatiuni");
+  if (!tabel) {
+    return;
+  }
+
+  let inainte = document.createElement("p");
+  inainte.id = "paragraf-inainte";
+  inainte.textContent = "Paragraf adăugat cu JS înaintea tabelului – Condorache Stefan Eugen";
+
+  let dupa = document.createElement("p");
+  dupa.id = "paragraf-dupa";
+  dupa.textContent = "Paragraf adăugat cu JS după tabel – Condorache Stefan Eugen";
+
+  // imediat înaintea tabelului și imediat după el
+  tabel.parentNode.insertBefore(inainte, tabel);
+  tabel.parentNode.insertBefore(dupa, tabel.nextSibling);
+}
+
+
+// ---------------------------------------------------------------------
+// Pagina 3 – de completat
+// ---------------------------------------------------------------------
 // function ...  (aplicația cu date din pagina3.html)
 
 

@@ -21,7 +21,7 @@ body {
   overflow: hidden; /* antetul cuprinde și emblema plutitoare */
 }
 
-/* emblema din antet: plutește în stânga, lățime 15% (între 72 și 120px) */
+/* emblema din antet: plutește în stânga, 110x110px (chenarul se adaugă în exterior) */
 #antet img {
   float: left;
   box-sizing: content-box;
@@ -146,7 +146,7 @@ nav a.activ {
 /* imaginile din text stau în dreapta, iar textul le înconjoară */
 img.dreapta {
   float: right;
-  margin: 0 0 12px 24px;
+  margin: -30px 0 24px 24px;
 }
 
 #main p {
@@ -199,6 +199,8 @@ img.animata {
 /* ---------- tabele: 90% din lățime, aliniate la dreapta ---------- */
 table {
   width: 90%;
+  margin-top: 12px;
+  margin-bottom: 12px;
   margin-left: auto;
   margin-right: 0;
   border-collapse: collapse;

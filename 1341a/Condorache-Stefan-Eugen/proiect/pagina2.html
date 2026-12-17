@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pagina 2 – Caiac și canoe</title>
+  <!-- id="stil": JavaScript schimbă href-ul între stil1.css și stil2.css -->
+  <link id="stil" rel="stylesheet" href="css/stil1.css">
+  <!-- scriptul stă după <link>, ca să poată aplica stilul salvat înainte de afișarea paginii -->
+  <script src="js/scripturi.js"></script>
+</head>
+<body onload="initializeaza()">
+
+  <div id="antet">
+    <img src="img/emblem.png" alt="Emblema Condor: o vulpe, un condor și un castor" width="120" height="120">
+    <div id="antet-text">
+      <h1>Caiac și canoe – sport pe apă</h1>
+      <p>Bine ai venit! Pe această pagină compar două bărci care par asemănătoare, dar se conduc diferit: caiacul și canoea.</p>
+      <button type="button" onclick="schimbaStilul()">Schimbă stilul</button>
+      <button type="button" onclick="schimbaFundalul()">Schimbă fundalul</button>
+    </div>
+  </div>
+
+  <nav>
+    <ul>
+      <li><a href="index.html">Acasă</a></li>
+      <li><a href="pagina1.html">Tranzacționare</a></li>
+      <li><a class="activ" href="pagina2.html">Caiac și canoe</a></li>
+      <li><a href="pagina3.html">Pagina 3</a></li>
+    </ul>
+  </nav>
+
+  <div id="main">
+    <div class="continut">
+
+      <div class="sectiune">
+        <h2>Două bărci, două stiluri de vâslit</h2>
+        <img class="dreapta" src="img/kayak.jpeg" alt="Caiac roșu văzut de sus, cu sportivul așezat și pagaia cu două pale" width="380">
+        <p>Caiacul și canoea sunt bărci mici și ușoare, care înaintează doar prin forța brațelor și a spatelui sportivului. Se folosesc atât la plimbări pe lac sau pe râu, cât și în competiții, unde contează viteza, echilibrul și munca în echipă.</p>
+        <p>La prima vedere se confundă ușor, dar diferențele se observă repede: poziția sportivului în barcă și felul pagaiei.</p>
+
+        <h3>Caiacul</h3>
+        <p>În caiac stai așezat, cu picioarele întinse înainte, și folosești o pagaie cu două pale. O cufunzi pe rând în apa din stânga și din dreapta, iar mișcarea alternativă ține barca pe direcție.</p>
+      </div>
+
+      <div class="sectiune">
+        <h2>Canoea și echipamentul de bază</h2>
+        <img class="dreapta" src="img/canoe.jpeg" alt="Canoe portocalie văzută de sus, cu sportivul și pagaia cu o singură pală" width="450" height="500">
+
+        <h3>Canoea</h3>
+        <p>În canoe stai în genunchi sau pe o bancă joasă și folosești o pagaie cu o singură pală, pe care o ții cu ambele mâini. Pentru că vâslești mereu pe aceeași parte, trebuie să înveți mișcări de corectare ca barca să nu se abată din drum.</p>
+
+        <h3>Echipamentul de bază</h3>
+        <p>Vesta de salvare este recomandată oricând ești pe apă, chiar dacă înoți bine. Pe râurile repezi se poartă și cască, iar îmbrăcămintea trebuie aleasă după temperatura apei, nu după cea a aerului.</p>
+      </div>
+
+    </div>
+  </div>
+
+  <footer>Copyright FSA gr. 1341a 2026–2027 – Condorache Stefan Eugen</footer>
+
+</body>
+</html>
