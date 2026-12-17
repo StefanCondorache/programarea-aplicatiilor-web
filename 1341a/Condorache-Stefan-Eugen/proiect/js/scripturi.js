@@ -230,6 +230,73 @@ function adaugaParagrafe() {
   tabel.parentNode.insertBefore(dupa, tabel.nextSibling);
 }
 
+// ---------------------------------------------------------------------
+// Pagina 2: tabelul cu cei mai buni timpi mondiali, pe categorii
+//   Butoanele din pagină apelează afiseazaTabel("barbati") sau afiseazaTabel("femei").
+//   Pentru o categorie nouă (de ex. tineret): adaugi o intrare în "recorduri",
+//   una în "etichete" și încă un buton în pagina2.html.
+// ---------------------------------------------------------------------
+const etichete = { barbati: "Bărbați", femei: "Femei" };
+
+// fiecare categorie are 6 rânduri: K-1 la 200, 500, 1000 m, apoi C-1 la 200, 500, 1000 m
+const recorduri = {
+  barbati: [
+    { barca: "K-1 (caiac)",  distanta: "200 m",  timp: "33.37",    detinator: "Gergely Balogh, Ungaria (2026)" },
+    { barca: "K-1 (caiac)",  distanta: "500 m",  timp: "1:35.04",  detinator: "Tom Liebscher, Germania (2019)" },
+    { barca: "K-1 (caiac)",  distanta: "1000 m", timp: "3:20.643", detinator: "Bálint Kopasz, Ungaria (2021)" },
+    { barca: "C-1 (canoe)",  distanta: "200 m",  timp: "37.446",   detinator: "Vadim Korobov, Lituania (2016)" },
+    { barca: "C-1 (canoe)",  distanta: "500 m",  timp: "1:43.669", detinator: "Martin Fuksa, Cehia (2018)" },
+    { barca: "C-1 (canoe)",  distanta: "1000 m", timp: "3:41.46",  detinator: "Martin Fuksa, Cehia, și Zakhar Petrov, AIN (2026)" }
+  ],
+  femei: [
+    { barca: "K-1 (caiac)",  distanta: "200 m",  timp: "37.898",   detinator: "Lisa Carrington, Noua Zeelandă (2014)" },
+    { barca: "K-1 (caiac)",  distanta: "500 m",  timp: "1:46.19",  detinator: "Aimee Fisher, Noua Zeelandă (2024)" },
+    { barca: "K-1 (caiac)",  distanta: "1000 m", timp: "3:48.560", detinator: "Teneale Hatton, Noua Zeelandă (2014)" },
+    { barca: "C-1 (canoe)",  distanta: "200 m",  timp: "43.23",    detinator: "Liudmyla Luzan, Ucraina (2026)" },
+    { barca: "C-1 (canoe)",  distanta: "500 m",  timp: "1:59.00",  detinator: "Sun Mengya, China (2026)" },
+    { barca: "C-1 (canoe)",  distanta: "1000 m", timp: "–",        detinator: "niciun record listat" }
+  ]
+};
+
+const NOTA_TABEL = "Recorduri mondiale ratificate de ICF; sursa: thecanoeinghouse.com (2026).";
+
+// Construiește conținutul tabelului (caption, antet, rânduri, rândul cu colspan)
+function construiesteTabel(divizie) {
+  let randuri = recorduri[divizie];
+  let html = "<caption>Cei mai buni timpi mondiali – " + etichete[divizie] + "</caption>";
+  html += "<tr><th>Barcă</th><th>Distanță</th><th>Timp</th><th>Deținător (an)</th></tr>";
+  for (let i = 0; i < randuri.length; i++) {
+    html += "<tr>";
+    if (i % 3 === 0) {
+      // celulă unită pe 3 rânduri (rowspan), pentru fiecare tip de barcă
+      html += '<th rowspan="3">' + randuri[i].barca + "</th>";
+    }
+    html += "<td>" + randuri[i].distanta + "</td>";
+    html += "<td>" + randuri[i].timp + "</td>";
+    html += "<td>" + randuri[i].detinator + "</td>";
+    html += "</tr>";
+  }
+  html += '<tr><td colspan="4">' + NOTA_TABEL + "</td></tr>";
+  return html;
+}
+
+// Butonul apăsat: redesenează tabelul și marchează butonul ales
+function afiseazaTabel(divizie) {
+  let tabel = document.getElementById("tabel-ambarcatiuni");
+  if (!tabel || !recorduri[divizie]) {
+    return;
+  }
+  tabel.innerHTML = construiesteTabel(divizie);
+
+  let butoane = document.querySelectorAll(".butoane-tabel button");
+  for (let i = 0; i < butoane.length; i++) {
+    if (butoane[i].getAttribute("data-divizie") === divizie) {
+      butoane[i].classList.add("selectat");
+    } else {
+      butoane[i].classList.remove("selectat");
+    }
+  }
+}
 
 // ---------------------------------------------------------------------
 // Pagina 3 – de completat

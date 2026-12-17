@@ -275,3 +275,38 @@ tr:nth-child(odd) {
   color: #7a0000;
   font-weight: bold;
 }
+
+/* ---------- pagina 2: butoanele care schimbă tabelul ---------- */
+.butoane-tabel {
+  margin: 14px 0 4px 0;
+}
+
+.butoane-tabel button {
+  padding: 8px 18px;
+  margin-right: 8px;
+  background-color: #873600;
+  color: #ffffff;
+  border: 2px solid #873600;
+  border-radius: 6px;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.butoane-tabel button:hover {
+  background-color: #E67E22;
+  border-color: #E67E22;
+  color: #2b1400;
+}
+
+/* butonul ales; scris după :hover, ca să rămână evidențiat și sub mouse */
+.butoane-tabel button.selectat {
+  background-color: #F5CBA7;
+  border-color: #873600;
+  color: #2b1400;
+}
+
+/* pe ecrane înguste, tabelul se derulează pe orizontală în loc să iasă din pagină */
+.derulare {
+  overflow-x: auto;
+}
