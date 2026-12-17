@@ -12,10 +12,13 @@
 <body onload="initializeaza()">
 
   <div id="antet">
-    <h1>Condor – tranzacționare automată</h1>
-    <p>Bine ai venit! Pe această pagină descriu un sistem de tranzacționare care rulează într-un terminal și se conectează prin SSH.</p>
-    <button type="button" onclick="schimbaStilul()">Schimbă stilul</button>
-    <button type="button" onclick="schimbaFundalul()">Schimbă fundalul</button>
+    <img src="img/emblem.png" alt="Emblema Condor: o vulpe, un condor și un castor" width="120" height="120">
+    <div id="antet-text">
+      <h1>Condor – tranzacționare automată</h1>
+      <p>Bine ai venit! Pe această pagină descriu un sistem de tranzacționare care rulează într-un terminal și se conectează prin SSH.</p>
+      <button type="button" onclick="schimbaStilul()">Schimbă stilul</button>
+      <button type="button" onclick="schimbaFundalul()">Schimbă fundalul</button>
+    </div>
   </div>
 
   <nav>
@@ -28,51 +31,59 @@
   </nav>
 
   <div id="main">
+    <div class="continut">
 
-    <h2>Condor: o privire mai largă, o mână mai sigură</h2>
-    <p>Condor este un sistem de tranzacționare automată care se controlează în întregime dintr-un terminal. Ideea lui este simplă: programul execută strategia în locul meu, iar eu rămân cel care îl pornește și îl oprește oricând vreau.</p>
-    <img src="img/emblem.png" alt="Emblema Condor, un condor stilizat" width="260">
+      <div class="sectiune">
+        <h2>Condor: o privire mai largă, o mână mai sigură</h2>
+        <p>Condor este un sistem de tranzacționare automată care se controlează în întregime dintr-un terminal. Ideea lui este simplă: programul execută strategia în locul meu, iar eu rămân cel care îl pornește și îl oprește oricând vreau.</p>
 
-    <h3>Ce înseamnă tranzacționare automată</h3>
-    <p>Tranzacționarea automată înseamnă că un program trimite ordine de cumpărare și de vânzare după reguli stabilite dinainte, fără ca omul să apese un buton de fiecare dată. Programul nu obosește și nu ia decizii din emoție, dar o regulă greșită poate produce pierderi foarte repede. De aceea controlul trebuie să rămână la utilizator.</p>
-    <img src="img/grafic-lumanari.svg" alt="Grafic cu lumânări japoneze, verzi și roșii, cu o medie mobilă portocalie care urcă" width="420">
-    <p>Graficul de mai sus este o ilustrație simplă care arată cum se citesc lumânările: cele verzi marchează creșteri de preț, iar cele roșii scăderi. Pagina are scop educativ și nu reprezintă un sfat financiar.</p>
+        <h3>Ce ține Condor sub control</h3>
+        <ul>
+          <li>conectarea se face prin SSH, nu printr-un formular din browser;</li>
+          <li>cheile API se introduc doar în terminal, niciodată pe site;</li>
+          <li>pornirea și oprirea sistemului se fac din interfața terminalului (TUI);</li>
+          <li>site-ul nu conține controale de tranzacționare, doar acest ghid.</li>
+        </ul>
+      </div>
 
-    <h3>Ce ține Condor sub control</h3>
-    <ul>
-      <li>conectarea se face prin SSH, nu printr-un formular din browser;</li>
-      <li>cheile API se introduc doar în terminal, niciodată pe site;</li>
-      <li>pornirea și oprirea sistemului se fac din interfața terminalului (TUI);</li>
-      <li>site-ul nu conține controale de tranzacționare, doar acest ghid.</li>
-    </ul>
+      <div class="sectiune">
+        <h2>Ce înseamnă tranzacționare automată</h2>
+        <img class="dreapta" src="img/grafic-lumanari.svg" alt="Grafic cu lumânări japoneze, verzi și roșii, cu o medie mobilă portocalie care urcă" width="380">
+        <p>Tranzacționarea automată înseamnă că un program trimite ordine de cumpărare și de vânzare după reguli stabilite dinainte, fără ca omul să apese un buton de fiecare dată.</p>
+        <p>Programul nu obosește și nu ia decizii din emoție, dar o regulă greșită poate produce pierderi foarte repede. De aceea controlul trebuie să rămână la utilizator.</p>
+        <p>Graficul acestei secțiuni este o ilustrație simplă care arată cum se citesc lumânările: cele verzi marchează creșteri de preț, iar cele roșii scăderi. Pagina are scop educativ și nu reprezintă un sfat financiar.</p>
+      </div>
 
-    <h2>Ghid de conectare în trei pași</h2>
-    <p>Ghidul descrie fluxul complet: te conectezi, introduci cheile și lași sistemul să ruleze.</p>
-    <img src="img/terminal.svg" alt="Fereastră de terminal cu comanda ssh și butoanele Pornește și Oprește" width="420">
+      <div class="sectiune">
+        <h2>Ghid de conectare în trei pași</h2>
+        <img class="dreapta" src="img/terminal.svg" alt="Fereastră de terminal cu comanda ssh și butoanele Pornește și Oprește" width="380">
+        <p>Ghidul descrie fluxul complet: te conectezi, introduci cheile și lași sistemul să ruleze.</p>
 
-    <ol>
-      <li>
-        <h3>Conectează-te</h3>
-        <p>Deschide Terminal sau PowerShell și introdu comanda:</p>
-        <div class="comanda">
-          <div class="comanda-eticheta">Conexiune SSH</div>
-          <pre><code id="command-connect">ssh -t utilizator@adresa-serverului</code></pre>
-          <button type="button" id="buton-copiere" onclick="copiazaComanda()">Copiază</button>
-        </div>
-        <p id="nota-adresa" class="nota"></p>
-        <p id="mesaj-copiere" class="nota" aria-live="polite"></p>
-        <p id="eroare-ssh" class="eroare"></p>
-      </li>
-      <li>
-        <h3>Introdu cheile</h3>
-        <p>După conectare, terminalul îți cere cheile API. Urmează indicațiile de pe ecran.</p>
-      </li>
-      <li>
-        <h3>Las-o să ruleze</h3>
-        <p>Pornește tranzacționarea din interfața terminalului. O poți opri oricând, cu butonul din același TUI.</p>
-      </li>
-    </ol>
+        <ol>
+          <li>
+            <h3>Conectează-te</h3>
+            <p>Deschide Terminal sau PowerShell și introdu comanda:</p>
+            <div class="comanda">
+              <div class="comanda-eticheta">Conexiune SSH</div>
+              <pre><code id="command-connect">ssh -t utilizator@adresa-serverului</code></pre>
+              <button type="button" id="buton-copiere" onclick="copiazaComanda()">Copiază</button>
+            </div>
+            <p id="nota-adresa" class="nota"></p>
+            <p id="mesaj-copiere" class="nota" aria-live="polite"></p>
+            <p id="eroare-ssh" class="eroare"></p>
+          </li>
+          <li>
+            <h3>Introdu cheile</h3>
+            <p>După conectare, terminalul îți cere cheile API. Urmează indicațiile de pe ecran.</p>
+          </li>
+          <li>
+            <h3>Las-o să ruleze</h3>
+            <p>Pornește tranzacționarea din interfața terminalului. O poți opri oricând, cu butonul din același TUI.</p>
+          </li>
+        </ol>
+      </div>
 
+    </div>
   </div>
 
   <footer>Copyright FSA gr. 134x 2026–2027 – Condorache Stefan Eugen</footer>

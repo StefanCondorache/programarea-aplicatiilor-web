@@ -2,7 +2,6 @@
    stil2.css – schema PORTOCALIE (varianta V2)
    Culoarea 1: #E67E22   Culoarea 2: #FDF2E9
    Culoarea 3: #F5CBA7   Culoarea 4: #873600
-   Imaginile au chenar de 10px în culoarea 2.
    ========================================================= */
 
 body {
@@ -19,6 +18,23 @@ body {
   background-color: #E67E22;
   color: #1f0f00;
   padding: 20px 30px;
+  overflow: hidden; /* antetul cuprinde și emblema plutitoare */
+}
+
+/* emblema din antet: plutește în stânga, lățime 15% (între 72 și 120px) */
+#antet img {
+  float: left;
+  box-sizing: content-box;
+  width: 110px;
+  height: 110px;
+  margin-right: 24px;
+  background-color: #FDF2E9; /* fundal deschis, ca silueta neagră să se vadă bine */
+  border-radius: 12px;
+}
+
+/* textul și butoanele stau în dreapta emblemei */
+#antet-text {
+  overflow: hidden;
 }
 
 #antet h1 {
@@ -51,6 +67,7 @@ body {
 nav {
   background-color: #FDF2E9;
   padding: 12px 30px;
+  text-align: center; /* butoanele meniului sunt centrate */
 }
 
 nav ul {
@@ -61,7 +78,7 @@ nav ul {
 
 nav li {
   display: inline-block;
-  margin: 4px 8px 4px 0;
+  margin: 4px;
 }
 
 nav a {
@@ -96,20 +113,41 @@ nav a.activ {
   min-height: 320px;
 }
 
+/* conținutul stă într-o coloană centrată, cu secțiuni ca "cartonașe" */
+#main .continut {
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.sectiune {
+  background-color: #FDF2E9;
+  padding: 20px 26px 12px 26px;
+  margin-bottom: 20px;
+  border: 2px solid #873600;
+  border-radius: 8px;
+  overflow: hidden; /* secțiunea cuprinde imaginile plutitoare */
+}
+
 #main h2 {
-  margin: 28px 0 10px 0;
+  margin: 0 0 12px 0;
   font-size: 26px;
   color: #873600;
 }
 
 #main h3 {
-  margin: 20px 0 8px 0;
+  margin: 18px 0 8px 0;
   font-size: 20px;
   color: #873600;
 }
 
-#main h2:first-child {
+#main li h3 {
   margin-top: 0;
+}
+
+/* imaginile din text stau în dreapta, iar textul le înconjoară */
+img.dreapta {
+  float: right;
+  margin: 0 0 12px 24px;
 }
 
 #main p {
@@ -188,6 +226,7 @@ tr:nth-child(odd) {
 
 /* ---------- pagina 1: ghidul de conectare SSH ---------- */
 .comanda {
+  overflow: hidden; /* blocul se așază lângă imaginea plutitoare, nu sub ea */
   margin: 14px 0;
   background-color: #101010;
   color: #f4f4f4;
